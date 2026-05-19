@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>WallDrop — Fondos de Pantalla Gratis 4K</title>
+<meta name="description" content="Descarga fondos de pantalla gratis en 4K para celular y PC. Naturaleza, autos, anime, espacio y más."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0C0F14;
+  --bg2:#13171F;
+  --bg3:#1A1F2A;
+  --border:#ffffff12;
+  --text:#F0EEE8;
+  --muted:#8A8880;
+  --accent:#E8C94A;
+  --accent2:#4ABDE8;
+  --card-r:14px;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;}
+
+/* ─── HEADER ─── */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(12,15,20,0.85);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:0 24px;
+}
+.header-inner{
+  max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;gap:16px;height:60px;
+}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:var(--accent);letter-spacing:-0.5px;text-decoration:none;}
+.logo span{color:var(--text);font-weight:400;}
+.search-bar{
+  flex:1;display:flex;background:var(--bg3);border:1px solid var(--border);
+  border-radius:40px;overflow:hidden;max-width:480px;margin:0 auto;
+}
+.search-bar input{
+  flex:1;background:transparent;border:none;padding:10px 18px;
+  color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;outline:none;
+}
+.search-bar input::placeholder{color:var(--muted);}
+.search-bar button{
+  background:var(--accent);border:none;padding:8px 20px;
+  color:#1a1200;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;
+}
+.search-bar button:hover{background:#f5d55c;}
+.nav-links{display:flex;gap:20px;align-items:center;}
+.nav-links a{color:var(--muted);font-size:13px;text-decoration:none;cursor:pointer;}
+.nav-links a:hover{color:var(--text);}
+.upload-btn{
+  background:transparent;border:1px solid var(--border);
+  color:var(--text);font-size:13px;padding:7px 16px;border-radius:20px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+}
+.upload-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ─── AD BANNER TOP ─── */
+.ad-top{
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  padding:8px 24px;text-align:center;
+}
+.ad-top-inner{
+  max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+}
+.ad-label{
+  font-size:9px;color:var(--muted);border:1px solid var(--border);
+  padding:2px 8px;border-radius:3px;letter-spacing:0.08em;flex-shrink:0;
+}
+.ad-content{font-size:13px;color:var(--muted);}
+.ad-content strong{color:var(--accent2);}
+.ad-cta{
+  background:var(--accent2);color:#001a24;font-size:11px;font-weight:500;
+  padding:5px 14px;border-radius:20px;border:none;cursor:pointer;flex-shrink:0;
+  font-family:'DM Sans',sans-serif;
+}
+
+/* ─── HERO ─── */
+.hero{
+  text-align:center;padding:64px 24px 40px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 0%, rgba(232,201,74,0.08) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero h1{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(32px,5vw,56px);
+  line-height:1.1;letter-spacing:-1px;margin-bottom:14px;
+}
+.hero h1 em{color:var(--accent);font-style:normal;}
+.hero p{color:var(--muted);font-size:16px;max-width:440px;margin:0 auto 28px;}
+.hero-stats{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;}
+.hero-stat{text-align:center;}
+.hero-stat strong{display:block;font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--text);}
+.hero-stat span{font-size:12px;color:var(--muted);}
+
+/* ─── CATEGORIES ─── */
+.cats-wrap{padding:20px 24px 0;max-width:1280px;margin:0 auto;}
+.cats-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
+.cats-scroll::-webkit-scrollbar{display:none;}
+.cat-pill{
+  flex-shrink:0;background:var(--bg2);border:1px solid var(--border);
+  color:var(--muted);font-size:13px;padding:7px 18px;border-radius:30px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;transition:all .2s;white-space:nowrap;
+}
+.cat-pill:hover,.cat-pill.active{background:var(--accent);border-color:var(--accent);color:#1a1200;font-weight:500;}
+
+/* ─── MAIN LAYOUT ─── */
+.main-wrap{max-width:1280px;margin:0 auto;padding:20px 24px;display:grid;grid-template-columns:1fr 200px;gap:24px;}
+@media(max-width:900px){.main-wrap{grid-template-columns:1fr;}}
+
+/* ─── MASONRY GRID ─── */
+.grid-section h2{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:16px;}
+.wall-grid{
+  columns:3;column-gap:12px;
+}
+@media(max-width:700px){.wall-grid{columns:2;}}
+.wall-item{
+  break-inside:avoid;margin-bottom:12px;position:relative;
+  border-radius:var(--card-r);overflow:hidden;cursor:pointer;
+  border:1px solid var(--border);
+}
+.wall-img{
+  width:100%;display:block;
+  background:var(--bg3);
+  position:relative;overflow:hidden;
+}
+.wall-img-inner{
+  width:100%;display:block;
+  transition:transform .4s ease;
+}
+.wall-item:hover .wall-img-inner{transform:scale(1.05);}
+.wall-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+  opacity:0;transition:opacity .25s;
+  display:flex;align-items:flex-end;padding:14px;
+}
+.wall-item:hover .wall-overlay{opacity:1;}
+.wall-info{flex:1;}
+.wall-title{font-size:12px;font-weight:500;color:#fff;margin-bottom:2px;}
+.wall-meta{font-size:11px;color:rgba(255,255,255,0.6);}
+.dl-btn{
+  background:var(--accent);color:#1a1200;border:none;
+  padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;
+  cursor:pointer;font-family:'DM Sans',sans-serif;flex-shrink:0;
+  transition:transform .15s;
+}
+.dl-btn:hover{transform:scale(1.05);}
+.wall-res{
+  position:absolute;top:8px;right:8px;
+  background:rgba(0,0,0,0.6);color:rgba(255,255,255,0.8);
+  font-size:10px;padding:3px 8px;border-radius:10px;backdrop-filter:blur(4px);
+}
+.wall-cat-badge{
+  position:absolute;top:8px;left:8px;
+  font-size:10px;padding:3px 8px;border-radius:10px;font-weight:500;
+}
+
+/* ─── SIDEBAR ADS ─── */
+.sidebar{display:flex;flex-direction:column;gap:16px;}
+.ad-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--card-r);overflow:hidden;
+}
+.ad-card-label{
+  font-size:9px;color:var(--muted);letter-spacing:0.08em;
+  padding:6px 12px;border-bottom:1px solid var(--border);
+}
+.ad-card-body{padding:16px 12px;text-align:center;}
+.ad-card-body p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:10px;}
+.ad-card-body strong{color:var(--text);}
+.ad-card-cta{
+  background:var(--bg3);border:1px solid var(--border);color:var(--text);
+  font-size:12px;padding:7px 14px;border-radius:20px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;width:100%;
+}
+.ad-card-cta:hover{border-color:var(--accent2);color:var(--accent2);}
+.ad-box-tall{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--card-r);padding:16px 12px;text-align:center;
+  min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+}
+.ad-box-tall p{font-size:11px;color:var(--muted);line-height:1.6;}
+.ad-box-tall .big-num{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--accent);}
+
+/* ─── AD BETWEEN GRID ─── */
+.ad-inline{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--card-r);
+  padding:14px 20px;margin:20px 0;
+  display:flex;align-items:center;gap:14px;
+}
+.ad-inline .ad-label{flex-shrink:0;}
+.ad-inline p{flex:1;font-size:13px;color:var(--muted);}
+.ad-inline p strong{color:var(--accent);}
+.ad-inline button{
+  background:var(--accent);border:none;color:#1a1200;font-size:12px;
+  padding:7px 18px;border-radius:20px;cursor:pointer;font-family:'DM Sans',sans-serif;
+  font-weight:500;flex-shrink:0;
+}
+
+/* ─── DOWNLOAD MODAL ─── */
+.modal-bg{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);
+  z-index:500;align-items:center;justify-content:center;backdrop-filter:blur(4px);
+}
+.modal-bg.open{display:flex;}
+.modal{
+  background:var(--bg2);border:1px solid var(--border);border-radius:20px;
+  width:min(520px,90vw);overflow:hidden;
+}
+.modal-preview{width:100%;height:220px;object-fit:cover;display:block;}
+.modal-preview-placeholder{
+  width:100%;height:220px;display:flex;align-items:center;justify-content:center;
+  font-size:60px;
+}
+.modal-body{padding:24px;}
+.modal-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:4px;}
+.modal-meta{font-size:13px;color:var(--muted);margin-bottom:20px;}
+.modal-ad{
+  background:var(--bg3);border:1px solid var(--border);border-radius:10px;
+  padding:12px;margin-bottom:16px;display:flex;align-items:center;gap:10px;
+}
+.modal-ad .ad-label{flex-shrink:0;}
+.modal-ad p{flex:1;font-size:12px;color:var(--muted);}
+.modal-ad p strong{color:var(--accent2);}
+.modal-sizes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.size-btn{
+  background:var(--bg3);border:1px solid var(--border);color:var(--muted);
+  font-size:12px;padding:6px 14px;border-radius:20px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+}
+.size-btn:hover,.size-btn.active{border-color:var(--accent);color:var(--accent);}
+.modal-actions{display:flex;gap:10px;}
+.dl-main-btn{
+  flex:1;background:var(--accent);border:none;color:#1a1200;
+  font-size:14px;font-weight:600;padding:12px;border-radius:12px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+}
+.dl-main-btn:hover{background:#f5d55c;}
+.modal-close{
+  background:transparent;border:1px solid var(--border);color:var(--muted);
+  font-size:13px;padding:12px 18px;border-radius:12px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+}
+
+/* ─── FOOTER ─── */
+footer{
+  border-top:1px solid var(--border);padding:32px 24px;margin-top:40px;
+}
+.footer-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--accent);}
+.footer-links{display:flex;gap:18px;}
+.footer-links a{font-size:12px;color:var(--muted);text-decoration:none;cursor:pointer;}
+.footer-links a:hover{color:var(--text);}
+.footer-copy{font-size:11px;color:var(--muted);}
+
+/* ─── EARNINGS TICKER ─── */
+.earnings-pill{
+  background:rgba(74,189,74,0.12);border:1px solid rgba(74,189,74,0.25);
+  color:#4abd4a;font-size:12px;padding:4px 14px;border-radius:20px;
+  display:flex;align-items:center;gap:6px;flex-shrink:0;
+}
+.dot-live{width:7px;height:7px;border-radius:50%;background:#4abd4a;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.wall-item{animation:fadeUp .4s ease both;}
+</style>
+</head>
+<body>
+
+<!-- AD TOP BANNER -->
+<div class="ad-top">
+  <div class="ad-top-inner">
+    <span class="ad-label">PUBLICIDAD</span>
+    <p class="ad-content"><strong>VPN NordVPN</strong> — Navega seguro y sin límites. 63% de descuento hoy.</p>
+    <button class="ad-cta">Ver oferta</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">Wall<span>Drop</span></a>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Busca: naturaleza, anime, 4K, autos..." oninput="filterWalls()"/>
+      <button onclick="filterWalls()">Buscar</button>
+    </div>
+    <nav class="nav-links">
+      <a>Popular</a>
+      <a>Nuevo</a>
+      <a>4K</a>
+    </nav>
+    <div class="earnings-pill">
+      <span class="dot-live"></span>
+      <span id="earningsTicker">$0.00 MXN</span>
+    </div>
+    <button class="upload-btn">+ Subir</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Fondos de pantalla<br/><em>gratis</em> en 4K</h1>
+  <p>Descarga sin registro, sin límites. Miles de wallpapers para celular y PC.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong id="statWalls">12,400</strong><span>fondos disponibles</span></div>
+    <div class="hero-stat"><strong>100%</strong><span>gratis siempre</span></div>
+    <div class="hero-stat"><strong id="statDl">84,200</strong><span>descargas hoy</span></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<div class="cats-wrap">
+  <div class="cats-scroll" id="catsList"></div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-wrap">
+  <div>
+    <!-- AD INLINE TOP -->
+    <div class="ad-inline">
+      <span class="ad-label">AD</span>
+      <p><strong>Canva Pro</strong> — Diseña con IA. Prueba gratis 30 días sin tarjeta de crédito.</p>
+      <button>Probar gratis</button>
+    </div>
+
+    <div class="grid-section">
+      <h2 id="gridTitle">Todos los fondos</h2>
+      <div class="wall-grid" id="wallGrid"></div>
+    </div>
+
+    <!-- AD INLINE MID -->
+    <div class="ad-inline" id="adMid">
+      <span class="ad-label">PUBLICIDAD</span>
+      <p><strong>Amazon Prime</strong> — Envíos gratis + Prime Video. Primer mes sin costo.</p>
+      <button>Ver oferta</button>
+    </div>
+
+    <div class="wall-grid" id="wallGrid2"></div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="ad-card">
+      <div class="ad-card-label">ANUNCIO</div>
+      <div class="ad-card-body">
+        <p><strong>Hostinger</strong><br/>Hosting desde $29 MXN/mes. Perfecto para tu sitio web.</p>
+        <button class="ad-card-cta">Ver planes</button>
+      </div>
+    </div>
+
+    <div class="ad-box-tall">
+      <div class="ad-label" style="font-size:9px;letter-spacing:.08em;">PUBLICIDAD</div>
+      <div class="big-num" id="visitorCount">0</div>
+      <p>visitantes hoy<br/><strong style="color:var(--accent2);">generando ingresos</strong><br/>con cada visita</p>
+    </div>
+
+    <div class="ad-card">
+      <div class="ad-card-label">ANUNCIO</div>
+      <div class="ad-card-body">
+        <p><strong>Spotify Premium</strong><br/>3 meses gratis. Música sin anuncios, sin límites.</p>
+        <button class="ad-card-cta">Activar</button>
+      </div>
+    </div>
+
+    <div class="ad-card">
+      <div class="ad-card-label">ANUNCIO</div>
+      <div class="ad-card-body">
+        <p><strong>Curso de diseño</strong><br/>Aprende Photoshop e Illustrator desde cero. Online.</p>
+        <button class="ad-card-cta">Ver curso</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">WallDrop</div>
+    <div class="footer-links">
+      <a>Inicio</a><a>Categorías</a><a>Popular</a><a>Subir fondo</a>
+      <a>Anúnciate aquí</a><a>Contacto</a><a>Privacidad</a>
+    </div>
+    <div class="footer-copy">© 2026 WallDrop · Todos los fondos son gratis</div>
+  </div>
+</footer>
+
+<!-- DOWNLOAD MODAL -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <div class="modal-preview-placeholder" id="modalEmoji">🌄</div>
+    <div class="modal-body">
+      <div class="modal-title" id="modalTitle">Fondo de pantalla</div>
+      <div class="modal-meta" id="modalMeta">4K · Descarga gratuita</div>
+      <div class="modal-ad">
+        <span class="ad-label">AD</span>
+        <p><strong>Adobe Creative Cloud</strong> — Edita este fondo con Photoshop. 7 días gratis.</p>
+      </div>
+      <div class="modal-sizes">
+        <button class="size-btn active">Celular (1080×1920)</button>
+        <button class="size-btn">PC (1920×1080)</button>
+        <button class="size-btn">4K (3840×2160)</button>
+        <button class="size-btn">iPad (2048×2732)</button>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-close" onclick="closeModal()">Cancelar</button>
+        <button class="dl-main-btn" onclick="doDownload()">⬇ Descargar gratis</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const cats = ['Todos','Naturaleza','Autos','Anime','Espacio','Ciudades','Abstracto','Animales','Deportes','Montañas','Océano','Arte'];
+const walls = [
+  {id:1,emoji:'🌄',title:'Amanecer en montaña',cat:'Naturaleza',res:'4K',color:'#1a2a1a',downloads:4200},
+  {id:2,emoji:'🚗',title:'Ferrari F40 Rojo',cat:'Autos',res:'4K',color:'#2a1010',downloads:3100},
+  {id:3,emoji:'🌌',title:'Galaxia Andrómeda',cat:'Espacio',res:'8K',color:'#080820',downloads:7800},
+  {id:4,emoji:'🐉',title:'Dragón de anime',cat:'Anime',res:'2K',color:'#1a1020',downloads:5500},
+  {id:5,emoji:'🌊',title:'Olas del Pacífico',cat:'Océano',res:'4K',color:'#0a1a2a',downloads:2900},
+  {id:6,emoji:'🦋',title:'Mariposa azul macro',cat:'Animales',res:'4K',color:'#0a1520',downloads:1800},
+  {id:7,emoji:'🏙️',title:'Tokio de noche',cat:'Ciudades',res:'4K',color:'#10100a',downloads:6200},
+  {id:8,emoji:'🔮',title:'Geometría abstracta',cat:'Abstracto',res:'4K',color:'#150a25',downloads:3400},
+  {id:9,emoji:'🏔️',title:'Everest al amanecer',cat:'Montañas',res:'4K',color:'#1a1a2a',downloads:4700},
+  {id:10,emoji:'🐺',title:'Lobo en la niebla',cat:'Animales',res:'4K',color:'#181820',downloads:5100},
+  {id:11,emoji:'⚡',title:'Tormenta eléctrica',cat:'Naturaleza',res:'4K',color:'#0a0a18',downloads:3800},
+  {id:12,emoji:'🏎️',title:'Lamborghini Huracán',cat:'Autos',res:'4K',color:'#251500',downloads:4900},
+  {id:13,emoji:'🌸',title:'Sakura de Kioto',cat:'Naturaleza',res:'4K',color:'#2a1018',downloads:3200},
+  {id:14,emoji:'🤖',title:'Ciudad cyberpunk',cat:'Anime',res:'4K',color:'#051215',downloads:6800},
+  {id:15,emoji:'🌠',title:'Lluvia de estrellas',cat:'Espacio',res:'4K',color:'#050510',downloads:5600},
+  {id:16,emoji:'🏄',title:'Surfista al atardecer',cat:'Deportes',res:'4K',color:'#1a1000',downloads:2100},
+];
+
+const heights = [180,220,160,240,190,210,170,230,200,180,215,195,185,225,205,175];
+let activeCat = 'Todos';
+let earnings = 0;
+let visitors = 247;
+let totalDl = 84200;
+let currentWall = null;
+
+function renderCats(){
+  const el = document.getElementById('catsList');
+  el.innerHTML = cats.map(c=>`<button class="cat-pill${c===activeCat?' active':''}" onclick="setCat('${c}')">${c}</button>`).join('');
+}
+
+function setCat(c){
+  activeCat=c;
+  renderCats();
+  renderGrid();
+}
+
+function filterWalls(){
+  renderGrid();
+}
+
+function getFiltered(){
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  return walls.filter(w=>{
+    const matchCat = activeCat==='Todos'||w.cat===activeCat;
+    const matchQ = !q||w.title.toLowerCase().includes(q)||w.cat.toLowerCase().includes(q);
+    return matchCat&&matchQ;
+  });
+}
+
+function wallCard(w,i){
+  const h = heights[i%heights.length];
+  return `<div class="wall-item" style="animation-delay:${i*0.05}s" onclick="openModal(${w.id})">
+    <div class="wall-img" style="height:${h}px;background:${w.color};">
+      <div class="wall-img-inner" style="height:${h}px;display:flex;align-items:center;justify-content:center;font-size:${h*0.35}px;">${w.emoji}</div>
+    </div>
+    <span class="wall-res">${w.res}</span>
+    <span class="wall-cat-badge" style="background:rgba(0,0,0,0.55);color:rgba(255,255,255,0.75);">${w.cat}</span>
+    <div class="wall-overlay">
+      <div class="wall-info">
+        <div class="wall-title">${w.title}</div>
+        <div class="wall-meta">${w.downloads.toLocaleString()} descargas</div>
+      </div>
+      <button class="dl-btn" onclick="event.stopPropagation();openModal(${w.id})">⬇</button>
+    </div>
+  </div>`;
+}
+
+function renderGrid(){
+  const filtered = getFiltered();
+  const half = Math.ceil(filtered.length/2);
+  document.getElementById('wallGrid').innerHTML = filtered.slice(0,half).map((w,i)=>wallCard(w,i)).join('');
+  document.getElementById('wallGrid2').innerHTML = filtered.slice(half).map((w,i)=>wallCard(w,i+half)).join('');
+  document.getElementById('gridTitle').textContent = activeCat==='Todos'?'Todos los fondos':activeCat;
+  addEarnings(0.05);
+}
+
+function openModal(id){
+  currentWall = walls.find(w=>w.id===id);
+  if(!currentWall)return;
+  document.getElementById('modalEmoji').textContent = currentWall.emoji;
+  document.getElementById('modalEmoji').style.background = currentWall.color;
+  document.getElementById('modalTitle').textContent = currentWall.title;
+  document.getElementById('modalMeta').textContent = `${currentWall.res} · ${currentWall.cat} · Descarga gratuita`;
+  document.getElementById('modal').classList.add('open');
+  document.querySelectorAll('.size-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
+  document.querySelectorAll('.size-btn').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.size-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+  });
+  addEarnings(0.18);
+}
+
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+
+function doDownload(){
+  if(!currentWall)return;
+  addEarnings(0.35);
+  totalDl++;
+  document.getElementById('statDl').textContent = totalDl.toLocaleString();
+  closeModal();
+  const btn = document.querySelector('.dl-main-btn');
+  const orig = btn?btn.textContent:'';
+  if(btn){btn.textContent='✓ Descargado!';setTimeout(()=>{btn.textContent=orig;},1500);}
+}
+
+function addEarnings(amount){
+  earnings += amount;
+  document.getElementById('earningsTicker').textContent = '$'+earnings.toFixed(2)+' MXN';
+}
+
+// Simular visitantes y ganancias pasivas
+setInterval(()=>{
+  visitors += Math.floor(Math.random()*3)+1;
+  document.getElementById('visitorCount').textContent = visitors.toLocaleString();
+  addEarnings(0.04);
+  totalDl += Math.floor(Math.random()*2);
+  document.getElementById('statDl').textContent = totalDl.toLocaleString();
+},3000);
+
+setInterval(()=>{
+  document.getElementById('statWalls').textContent = (12400+Math.floor(Math.random()*5)).toLocaleString();
+},10000);
+
+renderCats();
+renderGrid();
+</script>
+</body>
+</html>
